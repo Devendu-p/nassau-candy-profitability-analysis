@@ -50,7 +50,7 @@ This project analyzes product-level profitability and gross margin performance f
 
 ### 1. Clone the repository
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone git clone https://github.com/Devendu-p/nassau-candy-profitability-analysis.git
 ```
 
 ### 2. Navigate to the project folder
