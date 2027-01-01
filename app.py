@@ -20,8 +20,30 @@ Use the filters on the left to explore business performance.
 
 df = pd.read_csv("Nassau_Candy_Cleaned.csv")
 
-# Division Filter
+# Convert Order Date into datetime format
+df["Order Date"] = pd.to_datetime(df["Order Date"])
+
+# Dashboard Filters
 st.sidebar.header("Dashboard Filters")
+
+# Order Date Filter
+min_date = df["Order Date"].min().date()
+max_date = df["Order Date"].max().date()
+
+selected_dates = st.sidebar.date_input(
+    "Select Order Date Range",
+    value=(min_date, max_date),
+    min_value=min_date,
+    max_value=max_date
+)
+
+if len(selected_dates) == 2:
+    start_date, end_date = selected_dates
+
+    df = df[
+        (df["Order Date"].dt.date >= start_date) &
+        (df["Order Date"].dt.date <= end_date)
+    ]
 
 selected_division = st.sidebar.selectbox(
     "Select Division",
